@@ -14,9 +14,17 @@ export function useClickOutside(
     savedCallback.current = onClickOutside;
   }, [onClickOutside]);
 
+  // callers pass a fresh array literal every render; keep the latest arrays in refs so the
+  // document listeners stay installed instead of being torn down on each render
+  const excludeRefsRef = useRef(excludeRefs);
+  excludeRefsRef.current = excludeRefs;
+  const eventsRef = useRef(events);
+  eventsRef.current = events;
+  const eventsKey = events.join(",");
+
   useEffect(() => {
     const handler = (event: Event) => {
-      for (const excludeRef of excludeRefs) {
+      for (const excludeRef of excludeRefsRef.current) {
         const { current: excludeEl } = excludeRef;
         if (excludeEl && excludeEl.contains(event.target as Node)) return;
       }
@@ -27,14 +35,14 @@ export function useClickOutside(
       savedCallback.current(event);
     };
 
-    for (const eventName of events) {
+    for (const eventName of eventsRef.current) {
       document.addEventListener(eventName, handler);
     }
 
     return () => {
-      for (const eventName of events) {
+      for (const eventName of eventsRef.current) {
         document.removeEventListener(eventName, handler);
       }
     };
-  }, [events, ref, excludeRefs]);
+  }, [eventsKey, ref]);
 }

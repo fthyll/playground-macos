@@ -74,17 +74,12 @@ const TrafficLights = ({ id, close, aspectRatio, max, setMax, setMin }: TrafficP
 
   return (
     <div className="traffic-lights flex flex-row absolute left-0 space-x-2 pl-2 mt-1.5">
-      <button
-        className="window-btn bg-red-500 dark:bg-red-400"
-        onClick={closeWindow}
-        onTouchEnd={closeWindow}
-      >
+      <button className="window-btn bg-red-500 dark:bg-red-400" onClick={closeWindow}>
         <span className="icon i-gg:close text-[9px]" />
       </button>
       <button
         className={`window-btn ${max ? "bg-c-400" : "bg-yellow-500 dark:bg-yellow-400"}`}
         onClick={() => setMin(id)}
-        onTouchEnd={() => setMin(id)}
         disabled={max}
       >
         <span className={`icon i-fe:minus text-[10px] ${max ? "invisible" : ""}`} />
@@ -94,7 +89,6 @@ const TrafficLights = ({ id, close, aspectRatio, max, setMax, setMin }: TrafficP
           disableMax ? "bg-c-400" : "bg-green-500 dark:bg-green-400"
         }`}
         onClick={() => setMax(id)}
-        onTouchEnd={() => setMax(id)}
         disabled={disableMax}
       >
         {!disableMax && (max ? <ExitFullIcon size={9} /> : <FullIcon size={6} />)}
@@ -119,21 +113,14 @@ const Window = (props: WindowProps) => {
     y: (winHeight - initHeight - dockSize - minMarginY) / 2 + (props.y || 0)
   });
 
-  useEffect(() => {
-    setState({
-      ...state,
-      width: Math.min(winWidth, state.width),
-      height: Math.min(winHeight, state.height)
-    });
-  }, [winWidth, winHeight]);
-
   const round = props.max ? "rounded-none" : "rounded-2xl";
   const minimized = props.min
     ? "opacity-0 invisible transition-opacity duration-300"
     : "";
   const border = props.max ? "" : "border border-gray-500/30";
-  const width = props.max ? winWidth : state.width;
-  const height = props.max ? winHeight : state.height;
+  // clamp at render only, so shrinking the browser does not permanently shrink the window
+  const width = props.max ? winWidth : Math.min(state.width, winWidth);
+  const height = props.max ? winHeight : Math.min(state.height, winHeight);
   const disableMax = props.aspectRatio !== undefined;
 
   const children = React.cloneElement(props.children as React.ReactElement, {
@@ -155,7 +142,7 @@ const Window = (props: WindowProps) => {
               winWidth * 2 - minMarginX,
               Math.max(
                 // "+ winWidth" because we add a boundary for windows
-                winWidth - state.width + minMarginX,
+                winWidth - width + minMarginX,
                 state.x
               )
             ),

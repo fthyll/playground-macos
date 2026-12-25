@@ -13,8 +13,8 @@ const terminal: TerminalData[] = [
         content: (
           <div className="py-1">
             <div>
-              Hi, this is Xiaohan Zou. I am a PhD student at the Computer Science and
-              Engineering department of Pennsylvania State University.
+              Hi, this is Muhammad Fatih. Informatics engineering student building AI
+              engineers' tools: Discord bots, tarot readers and Clash of Clans dashboards.
             </div>
           </div>
         )
@@ -23,14 +23,14 @@ const terminal: TerminalData[] = [
         id: "about-interests",
         title: "interests.txt",
         type: "file",
-        content: "Machine Learning / Computer Vision / Multimodal Learning"
+        content: "Discord Bots / AI Engineering / LLM Orchestration / RAG Pipelines"
       },
       {
         id: "about-who-cares",
         title: "who-cares.txt",
         type: "file",
         content:
-          "I'm looking for a research internship for Summer 2024. I'm open to collaboration on research projects."
+          "I'm building 99N, 99N Bot Discord and TarotBot. Open to collaboration on open-source LLM tools and Discord bots."
       },
       {
         id: "about-contact",
@@ -42,65 +42,66 @@ const terminal: TerminalData[] = [
               Email:{" "}
               <a
                 className="text-blue-300"
-                href="mailto:renovamenzxh@gmail.com"
+                href="mailto:m.fatihyumna25@gmail.com"
                 target="_blank"
                 rel="noreferrer"
               >
-                renovamenzxh@gmail.com
+                m.fatihyumna25@gmail.com
               </a>
             </li>
             <li>
               Github:{" "}
               <a
                 className="text-blue-300"
-                href="https://github.com/Renovamen"
+                href="https://github.com/fthyll"
                 target="_blank"
                 rel="noreferrer"
               >
-                @Renovamen
+                @fthyll
               </a>
             </li>
             <li>
+              Org:{" "}
               <a
                 className="text-blue-300"
-                href="https://scholar.google.com/citations?user=RuW6xgMAAAAJ"
+                href="https://github.com/Vey-Project"
                 target="_blank"
                 rel="noreferrer"
               >
-                Google Scholar
+                Vey-Project
               </a>
             </li>
             <li>
               Linkedin:{" "}
               <a
                 className="text-blue-300"
-                href="https://www.linkedin.com/in/xiaohan-zou"
+                href="https://www.linkedin.com/in/muhammad-fatih-yumna-lajuwirdi-lirrahman-25april2003"
                 target="_blank"
                 rel="noreferrer"
               >
-                xiaohan-zou
+                muhammad-fatih
               </a>
             </li>
             <li>
-              Personal Website:{" "}
+              TarotBot:{" "}
               <a
                 className="text-blue-300"
-                href="https://zxh.me"
+                href="https://tarot-bot-project.web.app"
                 target="_blank"
                 rel="noreferrer"
               >
-                https://zxh.me
+                tarot-bot-project.web.app
               </a>
             </li>
             <li>
-              知乎:{" "}
+              99N dashboard:{" "}
               <a
                 className="text-blue-300"
-                href="https://www.zhihu.com/people/chao-neng-gui-su"
+                href="https://fthyll.github.io/99N/"
                 target="_blank"
                 rel="noreferrer"
               >
-                @西伯利亚大恶龙
+                fthyll.github.io/99N
               </a>
             </li>
           </ul>

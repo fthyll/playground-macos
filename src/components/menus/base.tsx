@@ -13,7 +13,15 @@ interface MenuItemGroupProps {
 const MenuItem = (props: MenuItemProps) => {
   return (
     <li
+      role="button"
+      tabIndex={0}
       onClick={props.onClick}
+      onKeyDown={(e) => {
+        if ((e.key === "Enter" || e.key === " ") && props.onClick) {
+          e.preventDefault();
+          props.onClick(e as unknown as React.MouseEvent<HTMLLIElement>);
+        }
+      }}
       className="leading-6 cursor-default px-2.5 rounded hover:text-white hover:bg-blue-500"
     >
       {props.children}

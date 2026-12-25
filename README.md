@@ -1,11 +1,8 @@
 # playground-macos
 
-My portfolio website simulating macOS's GUI: https://portfolio.zxh.me
+My portfolio website simulating macOS 27 Golden Gate's GUI: https://playground-macos-eosin.vercel.app
 
-Powered by [React](https://reactjs.org/) + [Zustand](https://zustand-demo.pmnd.rs/) + [UnoCSS](https://uno.antfu.me/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vitejs.dev/).
-
-![light mode](./public/screenshots/light.png)
-![dark mode](./public/screenshots/dark.png)
+Powered by [React](https://reactjs.org/) + [Zustand](https://zustand-demo.pmnd.rs/) + [UnoCSS](https://uno.antfu.me/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vitejs.dev/). Fork of [Renovamen/playground-macos](https://github.com/Renovamen/playground-macos).
 
 
 &nbsp;
@@ -35,7 +32,7 @@ pnpm build
 
 ## Changelog
 
-- **Update 2026.12.25**: Rebrand to macOS 27 Golden Gate — new golden wallpaper (day/night), Liquid Glass interface (rounded-2xl windows, backdrop-saturate-150 glass on menus, Dock, Spotlight, title bar), updated About This Site.
+- **Update 2026.12.25**: Rebrand to macOS 27 Golden Gate — new golden wallpaper (day/night), Liquid Glass interface (rounded-2xl windows, backdrop-saturate-150 glass on menus, Dock, Spotlight, title bar), updated About This Site. Replaced upstream identity with my own content (login user, Terminal, Safari sites, Launchpad, Projects), switched deployment to Vercel, sanitized remote README rendering, fixed window/launchpad/spotlight state bugs.
 
 - **Update 2023.06.26**: Improve [FaceTime](https://support.apple.com/en-us/HT208176).
 
@@ -57,6 +54,7 @@ pnpm build
 - [macOS Icon Gallery](https://www.macosicongallery.com/)
 - [sindresorhus/file-icon-cli](https://github.com/sindresorhus/file-icon-cli)
 - [vivek9patel.github.io](https://github.com/vivek9patel/vivek9patel.github.io)
+- [Renovamen/playground-macos](https://github.com/Renovamen/playground-macos) — the original project this fork is based on
 
 
 &nbsp;

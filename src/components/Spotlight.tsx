@@ -236,6 +236,11 @@ export default function Spotlight({
       if (!curDetails) return;
       launchSelectedApp();
     }
+    // ----------- close spotlight -----------
+    else if (keyCode === "Escape") {
+      e.preventDefault();
+      toggleSpotlight();
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

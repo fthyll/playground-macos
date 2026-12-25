@@ -96,7 +96,16 @@ export default function DockItem({
   return (
     <li
       id={`dock-${id}`}
+      role="button"
+      tabIndex={0}
+      aria-label={title}
       onClick={desktop || id === "launchpad" ? () => openApp(id) : () => {}}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (desktop || id === "launchpad") openApp(id);
+        }
+      }}
       className="relative flex flex-col justify-end mb-1"
     >
       <p

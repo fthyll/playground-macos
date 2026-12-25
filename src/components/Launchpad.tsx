@@ -24,6 +24,15 @@ export default function Launchpad({ show, toggleLaunchpad }: LaunchpadProps) {
     return list;
   };
 
+  useEffect(() => {
+    if (!show) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") toggleLaunchpad(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [show, toggleLaunchpad]);
+
   const close = show ? "" : "opacity-0 invisible transition-opacity duration-200";
 
   return (

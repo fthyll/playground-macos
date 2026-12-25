@@ -21,7 +21,10 @@ export const enterFullScreen = (): void => {
 };
 
 export const exitFullScreen = (): void => {
-  if (isFullScreen()) document.exitFullscreen();
+  if (!isFullScreen()) return;
+  const fsDoc = document as FsDocument & { webkitExitFullscreen?: () => void };
+  if (fsDoc.exitFullscreen) fsDoc.exitFullscreen();
+  else fsDoc.webkitExitFullscreen?.();
 };
 
 export const isFullScreen = (): boolean => {

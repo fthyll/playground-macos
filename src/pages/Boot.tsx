@@ -19,10 +19,9 @@ export default function Boot({ restart, sleep, setBooting }: BootProps) {
     () => {
       const newPercent = percent + 0.15;
       if (newPercent >= 100) {
-        setTimeout(() => {
-          setBooting(false);
-          setLoading(false);
-        }, bootingInterval);
+        setPercent(100);
+        setLoading(false);
+        setTimeout(() => setBooting(false), bootingInterval);
       } else setPercent(newPercent);
     },
     loading ? loadingInterval : null

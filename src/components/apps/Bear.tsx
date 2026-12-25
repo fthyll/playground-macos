@@ -3,11 +3,46 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeExternalLinks from "rehype-external-links";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { dracula, prism } from "react-syntax-highlighter/dist/esm/styles/prism";
 import bear from "~/configs/bear";
 import type { BearMdData } from "~/types";
+
+// GitHub READMEs use <details>, tables, inline styles and sized images; keep those,
+// drop anything executable (script/iframe/form/meta, event handlers, javascript: URLs).
+const sanitizeSchema = {
+  ...defaultSchema,
+  tagNames: [
+    ...(defaultSchema.tagNames || []),
+    "details",
+    "summary",
+    "picture",
+    "source",
+    "hr"
+  ],
+  attributes: {
+    ...defaultSchema.attributes,
+    "*": [
+      ...(defaultSchema.attributes?.["*"] || []),
+      "align",
+      "width",
+      "height",
+      "loading",
+      "decoding",
+      "style"
+    ],
+    img: [
+      ...(defaultSchema.attributes?.img || []),
+      "width",
+      "height",
+      "loading",
+      "decoding",
+      "align"
+    ]
+  }
+};
 
 interface ContentProps {
   contentID: string;
@@ -124,7 +159,9 @@ const Middlebar = ({ items, cur, setContent }: MiddlebarProps) => {
 };
 
 const getRepoURL = (url: string) => {
-  return url.slice(0, -10) + "/";
+  // .../main/README.md -> .../main/  (works for any filename, not just README.md)
+  const i = url.lastIndexOf("/");
+  return i === -1 ? url : url.slice(0, i + 1);
 };
 
 const fixImageURL = (text: string, contentURL: string): string => {
@@ -140,9 +177,9 @@ const fixImageURL = (text: string, contentURL: string): string => {
     if (imgList) {
       for (const img of imgList) {
         const imgURL = (img.match(imgReg) as Array<string>)[2];
-        if (imgURL.indexOf("http") !== -1) continue;
+        if (/^(https?:|data:|\/)/i.test(imgURL)) continue;
         const newImgURL = repoURL + imgURL;
-        text = text.replace(imgURL, newImgURL);
+        text = text.replaceAll(imgURL, newImgURL);
       }
     }
 
@@ -162,15 +199,23 @@ const Content = ({ contentID, contentURL }: ContentProps) => {
 
   const fetchMarkdown = useCallback(
     (id: string, url: string) => {
-      if (!storeMd[id]) {
-        fetch(url)
-          .then((response) => response.text())
-          .then((text) => {
-            storeMd[id] = fixImageURL(text, url);
-            setStoreMd({ ...storeMd });
-          })
-          .catch((error) => console.error(error));
-      }
+      if (storeMd[id]) return;
+      fetch(url)
+        .then((response) => {
+          if (!response.ok) throw new Error(`${response.status} ${url}`);
+          return response.text();
+        })
+        .then((text) => {
+          const fixed = fixImageURL(text, url);
+          setStoreMd((prev) => ({ ...prev, [id]: fixed }));
+        })
+        .catch((error) => {
+          console.error(error);
+          setStoreMd((prev) => ({
+            ...prev,
+            [id]: `Could not load this document (${error.message}).`
+          }));
+        });
     },
     [storeMd]
   );
@@ -185,6 +230,7 @@ const Content = ({ contentID, contentURL }: ContentProps) => {
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[
           rehypeRaw,
+          [rehypeSanitize, sanitizeSchema],
           rehypeKatex,
           [rehypeExternalLinks, { target: "_blank", rel: "noopener noreferrer" }]
         ]}

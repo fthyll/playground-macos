@@ -139,13 +139,15 @@ const Safari = ({ width }: SafariProps) => {
   });
 
   const setGoURL = (url: string) => {
-    const isValid = checkURL(url);
+    // a bare host ("example.com", "en.wikipedia.org/wiki/Foo_(bar)") is a URL, not a search term;
+    // a single word ("spotify") stays a search
+    const isValid = checkURL(url) || /^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/i.test(url);
 
     if (isValid) {
       if (url.substring(0, 7) !== "http://" && url.substring(0, 8) !== "https://")
         url = `https://${url}`;
     } else if (url !== "") {
-      url = `https://www.bing.com/search?q=${url}`;
+      url = `https://www.bing.com/search?q=${encodeURIComponent(url)}`;
     }
 
     setState({
