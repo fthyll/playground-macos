@@ -40,11 +40,14 @@ export default defineConfig({
     [colorReg("border-c"), (v) => colorAttr("border", v)],
     [colorReg("bg-c"), (v) => colorAttr("bg", v)],
     ["shadow-menu", "shadow-md shadow-black/25 dark:shadow-black/50"],
-    ["window-btn", "size-3 text-black rounded-full flex-center no-outline"],
+    [
+      "window-btn",
+      "size-3 text-black rounded-full flex-center no-outline ring-1 ring-inset ring-black/10"
+    ],
     ["border-menu", "border-gray-500/50"],
     [
       "menu-box",
-      "fixed top-8.5 text-c-black bg-c-200/90 border border-menu rounded-lg shadow-menu"
+      "fixed top-8.5 text-c-black bg-c-200/70 border border-white/25 dark:border-white/10 rounded-2xl shadow-menu backdrop-blur-2xl backdrop-saturate-150"
     ],
     [
       "safari-btn",
@@ -56,10 +59,21 @@ export default defineConfig({
       "flex-center rounded-full size-8 text-c-700 bg-gray-400/25 dark:bg-gray-300/25"
     ],
     ["cc-text", "text-xs text-c-500"],
-    ["cc-grid", "bg-c-200/80 rounded-xl cc-grid-shadow backdrop-blur-2xl"],
+    [
+      "cc-grid",
+      "bg-c-200/65 rounded-2xl cc-grid-shadow border border-white/20 backdrop-blur-2xl backdrop-saturate-150"
+    ],
     ["battery-level", "absolute rounded-[1px] h-2 top-1/2 -mt-1 ml-0.5 left-0"]
   ],
-  rules: [["cc-grid-shadow", { "box-shadow": "0px 1px 5px 0px rgba(0, 0, 0, 0.3)" }]],
+  rules: [
+    [
+      "cc-grid-shadow",
+      {
+        "box-shadow":
+          "0px 8px 32px 0px rgba(0, 0, 0, 0.28), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)"
+      }
+    ]
+  ],
   presets: [
     presetUno(),
     presetAttributify(),

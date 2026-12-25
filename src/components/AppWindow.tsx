@@ -127,7 +127,7 @@ const Window = (props: WindowProps) => {
     });
   }, [winWidth, winHeight]);
 
-  const round = props.max ? "rounded-none" : "rounded-lg";
+  const round = props.max ? "rounded-none" : "rounded-2xl";
   const minimized = props.min
     ? "opacity-0 invisible transition-opacity duration-300"
     : "";
@@ -187,11 +187,11 @@ const Window = (props: WindowProps) => {
       lockAspectRatioExtraHeight={props.aspectRatio ? appBarHeight : undefined}
       style={{ zIndex: props.z }}
       onMouseDown={() => props.focus(props.id)}
-      className={`overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${minimized}`}
+      className={`overflow-hidden ${round} ${border} shadow-2xl shadow-black/45 dark:shadow-black/60 ${minimized}`}
       id={`window-${props.id}`}
     >
       <div
-        className="window-bar relative h-6 text-center bg-c-200"
+        className="window-bar relative h-6 text-center bg-c-200/85 backdrop-blur-2xl"
         onDoubleClick={() => !disableMax && props.setMax(props.id)}
       >
         <TrafficLights

@@ -35,6 +35,8 @@ pnpm build
 
 ## Changelog
 
+- **Update 2026.12.25**: Rebrand to macOS 27 Golden Gate — new golden wallpaper (day/night), Liquid Glass interface (rounded-2xl windows, backdrop-saturate-150 glass on menus, Dock, Spotlight, title bar), updated About This Site.
+
 - **Update 2023.06.26**: Improve [FaceTime](https://support.apple.com/en-us/HT208176).
 
 - **Update 2023.06.25**: Add [Typora](https://typora.io/), built on top of [Milkdown](https://milkdown.dev/).
@@ -49,6 +51,7 @@ pnpm build
 ## Credits
 
 - macOS
+  - [Golden Gate (macOS 27)](https://www.apple.com/os/macos/)
   - [Monterey](https://www.apple.com/macos/monterey/)
   - [Catalina](https://www.apple.com/bw/macos/catalina/)
 - [macOS Icon Gallery](https://www.macosicongallery.com/)

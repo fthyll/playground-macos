@@ -40,8 +40,8 @@ export default function Dock({
       overflow="x-scroll sm:x-visible"
     >
       <ul
-        className="flex space-x-2 px-2 backdrop-blur-2xl bg-c-white/20"
-        border="~ c-400/40 rounded-none sm:rounded-xl"
+        className="flex space-x-2 px-2 backdrop-blur-2xl backdrop-saturate-150 bg-c-white/25"
+        border="~ white/30 dark:white/10 rounded-none sm:rounded-2xl"
         onMouseMove={(e) => mouseX.set(e.nativeEvent.x)}
         onMouseLeave={() => mouseX.set(null)}
         style={{
